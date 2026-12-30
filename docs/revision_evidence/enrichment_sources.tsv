@@ -1,0 +1,5 @@
+database	version_or_sha256	source	retrieved_or_run_date
+org.Hs.eg.db	3.22.0	Bioconductor	2026-12-30
+GO.db	3.22.0	Bioconductor	2026-12-30
+KEGG_link	18e0612ca926d9a8cc9a3051f9c4e0178f1b4bea673977afb5c5bbb69814bebf	https://rest.kegg.jp/link/pathway/hsa	2026-12-30
+KEGG_titles	9f7233e5aeb75087a33a265905992ca580f83f263985e5d289559aa089851c3a	https://rest.kegg.jp/list/pathway/hsa	2026-12-30

@@ -1,4 +1,4 @@
-﻿*.pdf
+*.pdf
 *.zip
 *.docx
 *.doc
@@ -7,3 +7,6 @@
 .Rhistory
 .RData
 .Rproj.user/
+
+/revision-cache/
+/results_revision*/

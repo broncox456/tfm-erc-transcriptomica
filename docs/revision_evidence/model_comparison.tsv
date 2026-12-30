@@ -1,0 +1,5 @@
+model	n_genes	DEG	up	down	overlap_primary	logFC_correlation
+primary	12502	51	35	16	51	1
+unadjusted	12502	53	37	16	49	0.993136319418543
+quantile	12502	51	32	19	47	0.982754591292421
+mixed_compartment_diagnostic	12502	340	115	225	34	0.556054225645908

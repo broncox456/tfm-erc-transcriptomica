@@ -1,3 +1,5 @@
+> **Methodological revision (independent of the defended thesis):** the archived results below describe the original mixed-compartment analysis. See [revision methods and reproducibility](docs/METHODOLOGICAL_REVISION.md) for the tissue-restricted, sex-adjusted reanalysis. The historical outputs are not replaced.
+
 
 # Análisis Transcriptómico Reproducible de la Enfermedad Renal Crónica (ERC)
 
@@ -192,5 +194,3 @@ Máster Universitario en Bioinformática
 Universidad Alfonso X el Sabio (UAX)
 
 República Dominicana
-
-

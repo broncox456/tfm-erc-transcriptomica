@@ -1,0 +1,9 @@
+test	terms	selected_annotated	universe_annotated	FDR05
+GO_BP_up	5789	31	11487	34
+GO_BP_down	5789	13	11487	0
+GO_MF_up	1095	33	11750	1
+GO_MF_down	1095	14	11750	0
+GO_CC_up	673	33	11839	0
+GO_CC_down	673	13	11839	0
+KEGG_up	355	20	6453	4
+KEGG_down	355	7	6453	0
