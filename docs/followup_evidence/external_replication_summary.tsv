@@ -1,0 +1,5 @@
+model	controls	disease	frozen_genes	mapped_genes	same_direction	replicated	replicated_abs1	same_direction_genomewide_FDR05	logFC_spearman
+primary	21	99	51	49	46	33	5	32	0.778673469387755
+H5	3	60	51	49	43	2	2	1	0.763061224489796
+H7	18	39	51	49	46	34	5	33	0.773469387755102
+chronic_nephropathy_subset	21	37	51	49	46	24	5	19	0.803571428571428

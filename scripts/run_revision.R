@@ -101,6 +101,8 @@ main <- function() {
     t[,c("entrez","symbol","logFC","CI.L","CI.R","AveExpr","t","P.Value","adj.P.Val","B","significant")]
   }
   primary_de<-limma_table(y,primary)
+  source("R/revision_interaction.R",local=TRUE)
+  revision_interaction(y,primary,symbols,out)
   unadjusted<-limma_table(y,primary,FALSE)
   quantile<-limma_table(y_q,primary)
   mixed<-limma_table(y_legacy,meta,FALSE)

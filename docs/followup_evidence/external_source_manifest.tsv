@@ -1,0 +1,4 @@
+source	url	sha256
+GPL22945	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104954/matrix/GSE104954-GPL22945_series_matrix.txt.gz	e75273abc4de3daddbd46890e6bcc573aa8cadb461d6044e95178f8acedabfb8
+GPL24120	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104954/matrix/GSE104954-GPL24120_series_matrix.txt.gz	8d971e942afdbd28ba7dcea0824fe876fe4f7c4a85ca5e2b2f3f555431b98c87
+frozen_signature	https://github.com/broncox456/tfm-erc-transcriptomica/blob/0f97258fe708f0b17976cc5e34c6611f0b34be8e/docs/revision_evidence/DE_significant_primary.tsv	859b3f01d3a82c08c45cdb17416da528ff2ed6722b3177820c633ebf8feb2155

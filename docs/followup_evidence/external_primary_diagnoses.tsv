@@ -1,0 +1,17 @@
+batch	diagnosis	Freq
+H5		3
+H7		18
+H5	diagnosis: ANCA-associated vasculitis	0
+H7	diagnosis: ANCA-associated vasculitis	21
+H5	diagnosis: Diabetic nephropathy	0
+H7	diagnosis: Diabetic nephropathy	7
+H5	diagnosis: Focal segmental glomerulosclerosis	10
+H7	diagnosis: Focal segmental glomerulosclerosis	3
+H5	diagnosis: Focal segmental glomerulosclerosis and minimal change disease	0
+H7	diagnosis: Focal segmental glomerulosclerosis and minimal change disease	4
+H5	diagnosis: Membranous glomerulonephropathy	17
+H7	diagnosis: Membranous glomerulonephropathy	0
+H5	diagnosis: Minimal change disease	0
+H7	diagnosis: Minimal change disease	4
+H5	diagnosis: Systemic lupus erythematosus	33
+H7	diagnosis: Systemic lupus erythematosus	0

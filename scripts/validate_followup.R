@@ -1,0 +1,39 @@
+# Validate follow-up results and frozen discovery table.
+args<-commandArgs(trailingOnly=TRUE)
+stopifnot(length(args)==2)
+int<-args[1];ext<-args[2]
+read_tsv<-function(p,n)read.delim(file.path(p,n),check.names=FALSE)
+d<-read.delim("docs/revision_evidence/DE_significant_primary.tsv",check.names=FALSE)
+stopifnot(nrow(d)==51,!anyDuplicated(d$entrez))
+i<-read_tsv(int,"DE_sex_interaction.tsv")
+stopifnot(nrow(i)==12502,!anyDuplicated(i$entrez),all(is.finite(i$interaction_logFC)),
+          max(abs(i$male_logFC-i$female_logFC-i$interaction_logFC))<1e-8,
+          isTRUE(all.equal(i$interaction_FDR,p.adjust(i$interaction_p,"BH"),tolerance=1e-12)),
+          sum(i$interaction_FDR<=.05)==0)
+s<-read_tsv(ext,"external_replication_summary.tsv")
+stopifnot(identical(s$controls,c(21L,3L,18L,21L)),identical(s$disease,c(99L,60L,39L,37L)),
+          all(s$mapped_genes==49),identical(s$replicated,c(33L,2L,34L,24L)),
+          identical(s$same_direction,c(46L,43L,46L,46L)))
+for(n in s$model){
+ a<-read_tsv(ext,paste0("external_gene_results_",n,".tsv"))
+ stopifnot(nrow(a)==49,!anyDuplicated(a$entrez),all(a$entrez%in%d$entrez),
+           max(abs(a$discovery_logFC-d$logFC[match(a$entrez,d$entrez)]))<1e-10,
+           isTRUE(all.equal(a$external_targeted_FDR,p.adjust(a$external_p,"BH"),tolerance=1e-12)),
+           identical(a$replicated,a$same_direction & a$external_targeted_FDR<=.05),
+           identical(a$same_direction,sign(a$external_logFC)==sign(a$discovery_logFC)),
+           sum(a$replicated)==s$replicated[match(n,s$model)])
+}
+un<-read_tsv(ext,"external_unmapped_discovery.tsv")
+stopifnot(nrow(un)==2,setequal(un$symbol,c("UNC93B1","DNMT3L")))
+score<-read_tsv(ext,"external_score.tsv")
+stopifnot(nrow(score)==120,!anyDuplicated(score$sample),all(is.finite(score$score)))
+score$group<-factor(score$group,levels=c("Control","Disease"))
+fit<-lm(score~group+batch,score)
+x<-model.matrix(fit);b<-solve(crossprod(x))
+v<-b%*%crossprod(x,x*(residuals(fit)/(1-hatvalues(fit)))^2)%*%b
+ix<-match("groupDisease",names(coef(fit)))
+beta<-unname(coef(fit)[ix]);se<-sqrt(v[ix,ix])
+tgt<-read_tsv(ext,"external_score_summary.tsv")
+stopifnot(abs(tgt$effect-beta)<1e-12,abs(tgt$HC3_SE-se)<1e-12,
+          abs(tgt$p-2*pt(-abs(beta/se),df.residual(fit)))<1e-12)
+cat("FOLLOWUP_VALIDATION_PASSED\n")
