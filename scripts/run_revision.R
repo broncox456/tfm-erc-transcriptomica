@@ -124,6 +124,7 @@ main <- function() {
     vv<-apply(mat,1,var);selected<-names(sort(vv[vv>0],decreasing=TRUE))[seq_len(min(2000,sum(vv>0)))]
     pc<-prcomp(t(mat[selected,,drop=FALSE]),center=TRUE,scale.=FALSE)
     pct<-100*pc$sdev^2/sum(pc$sdev^2)
+    write_tsv(data.frame(component=seq_along(pct),variance_pct=pct),sub("\\.png$","_variance.tsv",file))
     cl<-if(by_compartment)paste(md$compartment,md$group,sep=" / ")else md$group
     palette<-setNames(c("#087E8B","#D44E35","#7C879D")[seq_along(unique(cl))],unique(cl))
     png(file.path(out,file),width=1500,height=1050,res=150)

@@ -1,0 +1,41 @@
+# Recreate publication-facing figures from the validated TSV outputs.
+args <- commandArgs(trailingOnly=TRUE)
+stopifnot(length(args)==1)
+out <- args[1]
+get <- function(name) read.delim(file.path(out,name),check.names=FALSE)
+all <- get("PCA_all_arrays.tsv")
+primary <- get("PCA_primary.tsv")
+de <- get("DE_primary.tsv")
+stopifnot(nrow(all)==52,nrow(primary)==36,nrow(de)==12502)
+cols <- c("Healthy glomeruli"="#8795A5","Healthy tubulointerstitium"="#087E8B","Diseased tubulointerstitium"="#D44E35")
+png(file.path(out,"PCA_comparison.png"),width=2100,height=1120,res=180)
+layout(matrix(c(1,2,3,3),2,2,byrow=TRUE),heights=c(0.88,0.12))
+draw <- function(d,title,lx,ly){
+ par(mar=c(4.4,4.5,2.8,1),las=1,cex=.95)
+ plot(d$PC1,d$PC2,type="n",xlab=lx,ylab=ly,main=title,bty="l")
+ grid(col="#E7EBEF",lty=1)
+ points(d$PC1,d$PC2,col=cols[d$hist],pch=ifelse(d$sex=="Female",19,17),cex=1.25)
+}
+av<-get("PCA_all_arrays_variance.tsv")$variance_pct
+pv<-get("PCA_primary_variance.tsv")$variance_pct
+draw(all,"A. All arrays (n = 52)",sprintf("PC1 (%.1f%%)",av[1]),sprintf("PC2 (%.1f%%)",av[2]))
+draw(primary,"B. Tubulointerstitium (n = 36)",sprintf("PC1 (%.1f%%)",pv[1]),sprintf("PC2 (%.1f%%)",pv[2]))
+par(mar=c(0,0,0,0))
+plot.new()
+legend("center",legend=c(names(cols),"Female","Male"),col=c(unname(cols),"#333333","#333333"),
+       pch=c(19,19,19,19,17),horiz=TRUE,cex=.9,bty="n")
+dev.off()
+png(file.path(out,"volcano_primary.png"),width=1700,height=1200,res=180)
+par(mar=c(4.6,4.8,5.0,1.2),las=1)
+y <- -log10(pmax(de$adj.P.Val,.Machine$double.xmin))
+cat <- ifelse(de$significant,ifelse(de$logFC>0,"Upregulated","Downregulated"),"Other")
+pal <- c("Other"="#C2CAD2","Upregulated"="#D44E35","Downregulated"="#087E8B")
+plot(de$logFC,y,type="n",bty="l",xlab="log2 fold change (disease vs control)",ylab="-log10(BH FDR)",main="")
+title(main="Differential expression in tubulointerstitium",line=3.6)
+grid(col="#ECEFF2",lty=1)
+abline(h=-log10(.05),v=c(-1,1),lty=2,col="#68717A")
+i<-cat=="Other";points(de$logFC[i],y[i],pch=16,col=pal[cat[i]],cex=.4)
+i<-!i;points(de$logFC[i],y[i],pch=16,col=pal[cat[i]],cex=.9)
+legend("top",inset=c(0,-.055),xpd=TRUE,legend=c(paste(sum(cat=="Upregulated"),"up"),paste(sum(cat=="Downregulated"),"down"),"Other"),col=unname(pal[c("Upregulated","Downregulated","Other")]),pch=16,horiz=TRUE,bty="n",cex=.9)
+dev.off()
+cat("REVISION_FIGURES_COMPLETE\n")

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the repository and the original GEO study if you use this reanalysis."
+title: "Kidney transcriptomics in chronic kidney disease: a compartment-restricted reanalysis of GSE12682"
+authors:
+  - family-names: Arias Ramírez
+    given-names: Cristian Alberto
+version: 2.0.0
+date-released: 2026-12-30
+url: "https://github.com/broncox456/tfm-erc-transcriptomica"
+license: MIT
+type: software

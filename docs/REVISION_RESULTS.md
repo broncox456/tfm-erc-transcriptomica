@@ -15,11 +15,10 @@ FDR correction within families and directions gives 34 GO biological-process, 1 
 R 4.5.2, limma 3.66.0, matrixStats 1.5.0, digest 0.6.39; GO.db and org.Hs.eg.db 3.22.0. Two independent runs of the optimized entry point produced identical SHA-256 hashes of eight primary and sensitivity tables, including the full differential-expression tables. `scripts/validate_revision.R` passed for cohort, gene counts, signatures, enrichment p-value and BH recomputation, and cross-run hashes. The source files are identified by URL and SHA-256, including live KEGG snapshots. A second run of the enrichment was not performed; the first run's statistics and adjustment were independently validated.
 
 ## Review decision
-The historical thesis, results and manuscript remain intact; this branch is a candidate independent correction. Before making the revised scientific conclusions public, assess implications for any manuscript and evaluate validation cohorts and interaction/clinical covariates. No causal or longitudinal progression claims.
+The historical thesis, results and manuscript remain intact; this repository version presents an independent reanalysis for the research portfolio. Before using the new results in a manuscript, assess implications and evaluate validation cohorts and interaction/clinical covariates. No causal or longitudinal progression claims.
 
 ## Figures and selected evidence
-![PCA all arrays](revision_evidence/PCA_all_arrays.png)
-![PCA primary cohort](revision_evidence/PCA_primary.png)
+![PCA by compartment and disease group](revision_evidence/PCA_comparison.png)
 ![Volcano primary](revision_evidence/volcano_primary.png)
 
 See the aggregate model, cohort and enrichment tables in `docs/revision_evidence/`. Complete run outputs are saved locally in `results_revision_fast/`.
